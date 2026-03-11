@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sở GD&ĐT - Tra cứu kết quả HSG</title>
+
+<style>
+body{
+font-family: Arial;
+background:#e9eef3;
+text-align:center;
+padding-top:80px;
+}
+
+.box{
+background:white;
+width:420px;
+margin:auto;
+padding:30px;
+border-radius:8px;
+box-shadow:0 0 12px rgba(0,0,0,0.2);
+}
+
+h2{
+color:#003366;
+}
+
+input{
+padding:10px;
+width:85%;
+margin-top:10px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#0066cc;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+#result{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Tra cứu kết quả HSG cấp thành phố 2026</h2>
+
+<input id="name" placeholder="Nhập họ tên"><br>
+<input id="sbd" placeholder="Nhập số báo danh"><br>
+
+<button onclick="check()">Tra cứu</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function check(){
+
+let name=document.getElementById("name").value;
+let sbd=document.getElementById("sbd").value;
+
+if(name==""||sbd==""){
+alert("Vui lòng nhập đầy đủ thông tin");
+return;
+}
+
+document.getElementById("result").innerHTML="⏳ Đang tra cứu dữ liệu...";
+
+setTimeout(function(){
+
+document.getElementById("result").innerHTML="❌ Rất tiếc, bạn KHÔNG đạt giải.";
+
+},3000);
+
+setTimeout(function(){
+
+document.getElementById("result").innerHTML="🎉 Đùa thôi "+name+"! Bạn đã bị lừa";
+
+},6000);
+
+}
+
+</script>
+
+</body>
+</html>
