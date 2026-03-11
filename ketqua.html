@@ -2,37 +2,41 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Sở GD&ĐT - Tra cứu kết quả HSG</title>
+<title>SỞ GIÁO DỤC VÀ ĐÀO TẠO - TRA CỨU KẾT QUẢ</title>
 
 <style>
+
 body{
 font-family: Arial;
-background:#e9eef3;
-text-align:center;
-padding-top:80px;
+background:#f1f4f8;
+margin:0;
 }
 
-.box{
+.header{
+background:#003366;
+color:white;
+padding:15px;
+text-align:center;
+font-size:22px;
+}
+
+.container{
+width:500px;
+margin:50px auto;
 background:white;
-width:420px;
-margin:auto;
 padding:30px;
 border-radius:8px;
-box-shadow:0 0 12px rgba(0,0,0,0.2);
-}
-
-h2{
-color:#003366;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
 }
 
 input{
+width:90%;
 padding:10px;
-width:85%;
-margin-top:10px;
+margin:10px 0;
 }
 
 button{
-margin-top:15px;
 padding:10px 20px;
 background:#0066cc;
 color:white;
@@ -41,26 +45,56 @@ border-radius:5px;
 cursor:pointer;
 }
 
-#result{
-margin-top:25px;
-font-size:22px;
+table{
+margin-top:20px;
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid #ddd;
+padding:10px;
+}
+
+#loading{
+margin-top:20px;
 font-weight:bold;
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="header">
+SỞ GIÁO DỤC VÀ ĐÀO TẠO  
+<br>
+TRA CỨU KẾT QUẢ HỌC SINH GIỎI CẤP THÀNH PHỐ
+</div>
 
-<h2>Tra cứu kết quả HSG cấp thành phố 2026</h2>
+<div class="container">
 
-<input id="name" placeholder="Nhập họ tên"><br>
-<input id="sbd" placeholder="Nhập số báo danh"><br>
+<input id="name" placeholder="Nhập họ tên">
+<input id="sbd" placeholder="Nhập số báo danh">
 
 <button onclick="check()">Tra cứu</button>
 
-<div id="result"></div>
+<div id="loading"></div>
+
+<table id="table" style="display:none">
+<tr>
+<th>Họ tên</th>
+<th>Số báo danh</th>
+<th>Kết quả</th>
+</tr>
+
+<tr>
+<td id="rname"></td>
+<td id="rsbd"></td>
+<td id="rresult"></td>
+</tr>
+
+</table>
 
 </div>
 
@@ -68,27 +102,32 @@ font-weight:bold;
 
 function check(){
 
-let name=document.getElementById("name").value;
-let sbd=document.getElementById("sbd").value;
+let name=document.getElementById("name").value
+let sbd=document.getElementById("sbd").value
 
 if(name==""||sbd==""){
-alert("Vui lòng nhập đầy đủ thông tin");
-return;
+alert("Vui lòng nhập thông tin")
+return
 }
 
-document.getElementById("result").innerHTML="⏳ Đang tra cứu dữ liệu...";
+document.getElementById("loading").innerHTML="⏳ Đang truy vấn dữ liệu..."
 
 setTimeout(function(){
 
-document.getElementById("result").innerHTML="❌ Rất tiếc, bạn KHÔNG đạt giải.";
+document.getElementById("loading").innerHTML=""
+document.getElementById("table").style.display="table"
 
-},3000);
+document.getElementById("rname").innerHTML=name
+document.getElementById("rsbd").innerHTML=sbd
+document.getElementById("rresult").innerHTML="❌ Không đạt"
+
+},3000)
 
 setTimeout(function(){
 
-document.getElementById("result").innerHTML="🎉 Đùa thôi "+name+"! Bạn đã bị lừa";
+document.getElementById("rresult").innerHTML="🎉 GIẢI NHẤT"
 
-},6000);
+},6000)
 
 }
 
